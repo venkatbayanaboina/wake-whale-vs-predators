@@ -1,0 +1,136 @@
+{
+ "run": 3,
+ "validation": -0.0465,
+ "weights": [
+  0.2001,
+  1.0339,
+  -1.4961,
+  -0.5429,
+  -0.2779,
+  1.2394,
+  0.6854,
+  1.3491,
+  0.7599,
+  1.1314,
+  4.1691,
+  2.671,
+  0.5528,
+  0.1273,
+  0.689,
+  -1.1882,
+  -0.9297,
+  1.1557,
+  3.8092,
+  0.5501,
+  -0.9128,
+  0.6801
+ ],
+ "history": [
+  {
+   "generation": 1,
+   "tried": -0.987,
+   "validation": -0.9138
+  },
+  {
+   "generation": 2,
+   "tried": -0.9281
+  },
+  {
+   "generation": 3,
+   "tried": -0.8231
+  },
+  {
+   "generation": 4,
+   "tried": -0.7542
+  },
+  {
+   "generation": 5,
+   "tried": -0.8723,
+   "validation": -0.7362
+  },
+  {
+   "generation": 6,
+   "tried": -0.7927
+  },
+  {
+   "generation": 7,
+   "tried": -0.7952
+  },
+  {
+   "generation": 8,
+   "tried": -0.7161
+  },
+  {
+   "generation": 9,
+   "tried": -0.5451
+  },
+  {
+   "generation": 10,
+   "tried": -0.4676,
+   "validation": -0.391
+  },
+  {
+   "generation": 11,
+   "tried": -0.4703
+  },
+  {
+   "generation": 12,
+   "tried": -0.3971
+  },
+  {
+   "generation": 13,
+   "tried": -0.2869
+  },
+  {
+   "generation": 14,
+   "tried": -0.3118
+  },
+  {
+   "generation": 15,
+   "tried": -0.2199,
+   "validation": -0.1685
+  },
+  {
+   "generation": 16,
+   "tried": -0.1191
+  },
+  {
+   "generation": 17,
+   "tried": -0.2211
+  },
+  {
+   "generation": 18,
+   "tried": -0.1028
+  },
+  {
+   "generation": 19,
+   "tried": -0.1386
+  },
+  {
+   "generation": 20,
+   "tried": -0.1032,
+   "validation": -0.0719
+  },
+  {
+   "generation": 21,
+   "tried": -0.1039
+  },
+  {
+   "generation": 22,
+   "tried": -0.1457
+  },
+  {
+   "generation": 23,
+   "tried": -0.1217
+  },
+  {
+   "generation": 24,
+   "tried": -0.0597
+  },
+  {
+   "generation": 25,
+   "tried": -0.1336,
+   "validation": -0.0465
+  }
+ ]
+}

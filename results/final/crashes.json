@@ -1,0 +1,79 @@
+{
+ "days": 200,
+ "first_day": 50000,
+ "normal_move": 8.4,
+ "cells": [
+  {
+   "whale": "no block",
+   "predators": "none",
+   "days_with_crash": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "whale": "no block",
+   "predators": "round 2 best",
+   "days_with_crash": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "whale": "twap",
+   "predators": "none",
+   "days_with_crash": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "whale": "twap",
+   "predators": "round 2 best",
+   "days_with_crash": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "whale": "panic",
+   "predators": "none",
+   "days_with_crash": [
+    52.0,
+    45.0,
+    59.0
+   ]
+  },
+  {
+   "whale": "panic",
+   "predators": "round 2 best",
+   "days_with_crash": [
+    52.0,
+    45.0,
+    59.0
+   ]
+  },
+  {
+   "whale": "whale 2",
+   "predators": "none",
+   "days_with_crash": [
+    1.0,
+    0.0,
+    2.5
+   ]
+  },
+  {
+   "whale": "whale 2",
+   "predators": "round 2 best",
+   "days_with_crash": [
+    1.0,
+    0.0,
+    2.5
+   ]
+  }
+ ]
+}

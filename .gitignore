@@ -1,0 +1,6 @@
+__pycache__/
+*.part
+.DS_Store
+node_modules/
+.next/
+site/out/

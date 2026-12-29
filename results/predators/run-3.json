@@ -1,0 +1,150 @@
+{
+ "run": 3,
+ "validation": 23.5512,
+ "weights": [
+  0.126,
+  -0.8394,
+  1.2914,
+  2.0141,
+  -0.4228,
+  0.8443,
+  -0.308,
+  -0.7698,
+  -3.5778,
+  -2.0921,
+  -0.2795,
+  -0.5283,
+  1.7517,
+  -1.0384,
+  0.6771
+ ],
+ "history": [
+  {
+   "generation": 1,
+   "tried": 32.1438,
+   "validation": -159.1467
+  },
+  {
+   "generation": 2,
+   "tried": -52.5098
+  },
+  {
+   "generation": 3,
+   "tried": -8.9696
+  },
+  {
+   "generation": 4,
+   "tried": -150.7859
+  },
+  {
+   "generation": 5,
+   "tried": 88.4471,
+   "validation": -30.3678
+  },
+  {
+   "generation": 6,
+   "tried": 50.5289
+  },
+  {
+   "generation": 7,
+   "tried": 130.4905
+  },
+  {
+   "generation": 8,
+   "tried": 60.6111
+  },
+  {
+   "generation": 9,
+   "tried": 135.6419
+  },
+  {
+   "generation": 10,
+   "tried": 69.5137,
+   "validation": -24.7374
+  },
+  {
+   "generation": 11,
+   "tried": -138.0806
+  },
+  {
+   "generation": 12,
+   "tried": -62.4452
+  },
+  {
+   "generation": 13,
+   "tried": 1.5769
+  },
+  {
+   "generation": 14,
+   "tried": -22.0852
+  },
+  {
+   "generation": 15,
+   "tried": 25.0843,
+   "validation": 8.2133
+  },
+  {
+   "generation": 16,
+   "tried": 17.9761
+  },
+  {
+   "generation": 17,
+   "tried": -29.924
+  },
+  {
+   "generation": 18,
+   "tried": 9.3148
+  },
+  {
+   "generation": 19,
+   "tried": 4.178
+  },
+  {
+   "generation": 20,
+   "tried": 30.438,
+   "validation": 19.302
+  },
+  {
+   "generation": 21,
+   "tried": -9.978
+  },
+  {
+   "generation": 22,
+   "tried": 23.4337
+  },
+  {
+   "generation": 23,
+   "tried": 10.7671
+  },
+  {
+   "generation": 24,
+   "tried": -38.2937
+  },
+  {
+   "generation": 25,
+   "tried": 24.965,
+   "validation": 23.5512
+  },
+  {
+   "generation": 26,
+   "tried": 40.1878
+  },
+  {
+   "generation": 27,
+   "tried": 48.0568
+  },
+  {
+   "generation": 28,
+   "tried": 39.6498
+  },
+  {
+   "generation": 29,
+   "tried": 34.9288
+  },
+  {
+   "generation": 30,
+   "tried": 26.2991,
+   "validation": -4.9687
+  }
+ ]
+}
