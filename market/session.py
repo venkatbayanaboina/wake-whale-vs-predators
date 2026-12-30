@@ -27,6 +27,9 @@ class Session:
         self.accounts = defaultdict(Account)
         self.tape = []
         self.mids = []
+        self.shown = 0                  # signed lots others can see waiting to trade
+        self.quoters = set()            # two-sided quoters, whose orders carry no news
+        self._news = set()              # ids of resting orders counted in `shown`
         self.fills = []                 # (tick, taker, maker, side, price, qty)
         self.log = [] if log else None
         self.agents = []
@@ -78,6 +81,9 @@ class Session:
 
     def _drop(self, order):
         self._own[order.owner].pop(order.id, None)
+        if order.id in self._news:       # pulled orders take their news back
+            self._news.remove(order.id)
+            self.shown -= order.side * order.left
         if self.log is not None:
             self.log.append(("cancel", self.tick, order.id, order.left))
 
@@ -108,11 +114,16 @@ class Session:
                 self.log.append(("trade", self.tick, order.id, head.id, at, n))
             if not head.left:
                 self._own[head.owner].pop(head.id, None)
+                self._news.discard(head.id)
         if done:
             account.taken += done
             self.tape.append(Print(self.tick, side, done, value / done))
         if rest and order.left:
             self._own[owner][order.id] = order
+            if (owner not in self.quoters
+                    and side * (self.book.best(side) - price) <= self.cfg.near_best):
+                self._news.add(order.id)
+                self.shown += side * order.left
         elif order.left and self.log is not None:
             self.log.append(("cancel", self.tick, order.id, order.left))
         return done

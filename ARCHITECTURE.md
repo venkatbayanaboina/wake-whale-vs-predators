@@ -8,7 +8,8 @@ agent learn to hide its footprint from predators it has never met?
 
 **Status:** built. Sections 1 to 12 are the original design; section 13 has the
 Phase 1 findings and section 14 what was built after it, how that differs from
-the design, and the final results. Numbers marked *(start)* were starting
+the design, and the final results. Section 15 covers the second version, which is
+still to be trained. Numbers marked *(start)* were starting
 guesses; `config.py` holds the current values.
 
 **Out of scope:** live trading, real broker connections, and any claim that a
@@ -461,7 +462,7 @@ order early. `tests/test_whale.py` checks this.
 
 The first training run started from nothing. Random trading lost so much that
 all three runs learned never to trade, and two were stuck there
-(`results/attempts/`). It was stopped before the test. A cheating predator that
+(`results/v1/attempts/`). It was stopped before the test. A cheating predator that
 knows the whale's side earns about 1,340 a day against a 20% TWAP order, so
 there was something to learn. The second attempt starts from the scripted
 predator's idea, and its first ten generations use only 20% blocks and quiet days. A
@@ -514,8 +515,36 @@ The first three come from `phase2.py` (days 9000 to 9119), the rest from
   learned whale 0.98, TWAP 0.87 and the patient whale 0.61. Days with no
   block score about 0.5, as they should.
 - For round 2 predators the best run by validation was also the held-out run 3,
-  so the "best" and "unseen" columns in `results/final/cross.json` are the same
+  so the "best" and "unseen" columns in `results/v1/final/cross.json` are the same
   team. No whale ever trained against it.
 - Three training runs per stage show some spread but are few.
 - Stability: 1,000 crowd-only days with no empty book, no lost cash or lots, and
   no bad prices.
+
+## 15. Second version: traders who notice waiting orders
+
+Written before any training on the changed market.
+
+**The change.** Lots left waiting within 2 ticks of the best price now count as
+a quarter of a trade for market makers and value investors. Pulled orders take
+their effect back. Two-sided quotes from market makers do not count. The quarter
+comes from Hautsch and Huang, *The market impact of a limit order* (2009),
+section 5.3: a market order moves the price about four times as much as a similar
+limit order, and orders deeper in the book hardly move it. For a 30-lot order,
+`calibrate_waiting.py` measures a ratio of 0.30 here. Setting `waiting_weight`
+to 0 gives back the first version exactly.
+
+**Two decisions made while building it.** At first only market makers reacted.
+That barely changed the patient whale's cost (1.2 to 1.3 bp), because lasting
+price moves come from the value investors, so they now react as well (5.6 bp).
+A 60-lot order gave a ratio of 0.11, because a trade that large eats through
+several price levels. The weight was not adjusted in response.
+
+**Predators** get the same information as two extra clues, so they now have 17
+weights. Training is otherwise unchanged.
+
+**The test.** `phase2.py` and `final.py`, unchanged, with the same pass marks,
+on days nobody has used: 70000 onwards. The main question is `learning_helps`:
+does the learned whale now beat the unlearned patient one?
+
+First-version results are in `results/v1/`.

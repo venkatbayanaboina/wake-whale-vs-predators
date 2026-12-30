@@ -6,7 +6,8 @@ from market.book import BUY, SELL
 
 class MarketMaker(Agent):
     """Quotes both sides and treats one-sided flow as information, so
-    persistent buying lifts its price and persistent selling lowers it. Flow it
+    persistent buying lifts its price and persistent selling lowers it. Lots
+    other people leave waiting near the best price count too, for less. Flow it
     already expected counts for less: only the surprise is fully news."""
 
     def __init__(self, i, cfg):
@@ -15,6 +16,8 @@ class MarketMaker(Agent):
 
     def start(self, m):
         super().start(m)
+        m.quoters.add(self.name)
+        self.shown = m.shown
         self.belief, self.read, self.spread, self.usual = m.mid, 0, 0.0, 0.0
         self.impact = m.cfg.maker_impact * self.rng.uniform(0.8, 1.2)
 
@@ -22,6 +25,8 @@ class MarketMaker(Agent):
         c = m.cfg
         flow = sum(p.side * p.qty for p in m.tape[self.read:])
         self.read = len(m.tape)
+        flow += c.waiting_weight * (m.shown - self.shown)
+        self.shown = m.shown
         surprise = flow - c.maker_foresight * self.usual
         self.usual = 0.8 * self.usual + 0.2 * flow
         self.belief += self.impact * surprise + c.maker_pull * (m.mid - self.belief)
@@ -68,12 +73,16 @@ class ValueInvestors(Agent):
     def start(self, m):
         super().start(m)
         self.error, self.learned, self.read, self.own = 0.0, 0.0, 0, 0
+        self.shown = m.shown
 
     def act(self, m):
         c, rng = m.cfg, self.rng
         self.error = 0.98 * self.error + rng.gauss(0, 0.8)
-        # Other people's trades may reveal news; their own do not.
+        # Other people's trades may reveal news; their own do not. So may lots
+        # left waiting near the best price, for less.
         others = sum(p.side * p.qty for p in m.tape[self.read:]) - self.own
+        others += c.waiting_weight * (m.shown - self.shown)
+        self.shown = m.shown
         self.learned += c.value_impact * others
         self.read, self.own = len(m.tape), 0
         luck = rng.random()

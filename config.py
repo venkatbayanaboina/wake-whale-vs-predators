@@ -27,6 +27,12 @@ class Config:
     maker_impact: float = 0.13  # ticks of belief per lot of one-sided flow
     maker_foresight: float = 0.5  # share of expected flow that is not news
     maker_pull: float = 0.3     # how fast a maker follows the current price
+    # A limit order near the best price moves quotes about a quarter as much as a
+    # trade of the same size; deeper orders hardly at all (Hautsch and Huang, 2009).
+    # Makers and value investors both use this. Zero gives the first version,
+    # where nobody noticed waiting orders.
+    waiting_weight: float = 0.25
+    near_best: int = 2          # ticks behind the best price that still count
     maker_skew: float = 0.01    # ticks of quote shift per lot of inventory
     noise_rate: float = 1.6     # orders per tick, before the time-of-day curve
     value_threshold: float = 4.0

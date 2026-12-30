@@ -1,7 +1,7 @@
 """A predator whose behaviour is learned. It sees only the public tape and
 book, plus its own inventory.
 
-The policy is small on purpose, 15 numbers:
+The policy is small on purpose, 17 numbers:
 
     lean    = tanh(sum of LEAN weights x signed clues)     which way, how much
     trust   = sigmoid(sum of TRUST weights x unsigned clues)
@@ -17,9 +17,11 @@ from agents.predators import Predator
 from market.book import BUY, SELL
 
 LEAN = ("flow, 100 ticks", "flow, 400 ticks", "flow, all day", "repeated sizes",
-        "price move, 100 ticks", "price move, all day", "book imbalance", "own position")
+        "price move, 100 ticks", "price move, all day", "book imbalance", "own position",
+        "lots left waiting, 400 ticks")
 TRUST = ("always", "time of day", "flow strength, 400 ticks", "flow strength, all day",
-         "repeat strength", "time of day, squared")
+         "repeat strength", "time of day, squared",
+         "strength of lots left waiting")
 SIZE = len(LEAN) + len(TRUST) + 1
 
 
@@ -39,6 +41,7 @@ class LearnedPredator(Predator):
     def start(self, m):
         super().start(m)
         self.nets, self.squares, self.net_all, self.square_all = [0], [0], 0, 0
+        self.shown = [m.shown]
         self.repeat, self.opening, self.target = 0.0, m.cfg.open_price, 0
 
     def _flow(self, ticks):
@@ -52,6 +55,7 @@ class LearnedPredator(Predator):
             self.square_all += p.qty * p.qty
         self.nets.append(self.net_all)
         self.squares.append(self.square_all)
+        self.shown.append(m.shown)
         self._update(m)
         self.repeat += 0.15 * (self._repeats() - self.repeat)
         mid, mids = m.mid, m.mids
@@ -60,10 +64,12 @@ class LearnedPredator(Predator):
         asks = sum(q for _, q in m.book.depth(SELL))
         held = m.accounts[self.name].inventory / m.cfg.predator_limit
         f100, f400, day = self._flow(100), self._flow(400), self._flow(m.cfg.ticks)
+        waiting = (self.shown[-1] - self.shown[max(0, len(self.shown) - 1 - 400 // self.every)]) / 200
         signed = (f100 / 2, f400 / 2, day / 2, self.repeat / 2, (mid - before) / 15,
-                  (mid - self.opening) / 40, (bids - asks) / max(1, bids + asks), held)
+                  (mid - self.opening) / 40, (bids - asks) / max(1, bids + asks), held, waiting)
         t = m.tick / m.cfg.ticks
-        return signed, (1.0, t, abs(f400) / 2, abs(day) / 2, abs(self.repeat) / 2, t * t)
+        return signed, (1.0, t, abs(f400) / 2, abs(day) / 2, abs(self.repeat) / 2, t * t,
+                        abs(waiting))
 
     def act(self, m):
         signed, plain = self._clues(m)

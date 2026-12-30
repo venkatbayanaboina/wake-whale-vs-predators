@@ -2,9 +2,11 @@ import random
 import sys
 import unittest
 from collections import defaultdict
+from dataclasses import replace
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from config import Config
 from evaluation.runner import build
 from market.book import BUY, SELL, Book
 from market.session import Session
@@ -116,6 +118,33 @@ class SessionTests(unittest.TestCase):
     def test_public_tape_has_no_names(self):
         m = build(3, "twap", True).run()
         self.assertEqual(m.tape[0]._fields, ("tick", "side", "qty", "price"))
+
+
+class WaitingOrders(unittest.TestCase):
+    def test_waiting_lots_are_noticed_and_taken_back_when_pulled(self):
+        m = build(3)
+        m.quoters.add("quoter")
+        m.limit("quoter", BUY, 9990, 5)
+        m.limit("quoter", SELL, 10010, 5)
+        self.assertEqual(m.shown, 0)                 # two-sided quotes are not news
+        m.limit("x", BUY, 9991, 40)
+        self.assertEqual(m.shown, 40)
+        m.limit("x", BUY, 9980, 40)                  # too deep to matter
+        self.assertEqual(m.shown, 40)
+        m.market("y", SELL, 10)                      # trades carry their own news
+        self.assertEqual(m.shown, 40)
+        m.cancel_all("x")
+        self.assertEqual(m.shown, 10)
+
+    def test_a_waiting_buyer_lifts_the_price_only_if_noticed(self):
+        def lift(weight):
+            def end(probe, seed):
+                m = build(seed, cfg=replace(Config(), ticks=500, waiting_weight=weight))
+                m.run(lambda m: probe and m.tick % 10 == 0
+                      and m.limit("probe", BUY, m.book.best(BUY), 15))
+                return m.mid
+            return sum(end(True, s) - end(False, s) for s in range(20)) / 20
+        self.assertGreater(lift(0.25), lift(0.0) + 1)
 
 
 if __name__ == "__main__":

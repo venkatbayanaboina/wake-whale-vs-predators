@@ -26,10 +26,10 @@ SCALE = {0.05: 6.5, 0.10: 11.0, 0.20: 24.0}
 STAGES = {"predator1": (30, 1_000_000), "whale1": (25, 2_000_000),
           "predator2": (15, 3_000_000), "whale2": (15, 4_000_000)}
 # Round 1 predators start from the scripted predator's idea, lean the way of
-# one-sided flow and repeated sizes, and learn everything else. Starting from
+# one-sided flow, repeated sizes and waiting lots, and learn everything else. Starting from
 # nothing they lost so much at first that they learned never to trade
-# (results/attempts), although there is profit to be found.
-IDEA = [0, 0.3, 1, 1, 0, 0, 0, 0, -3, 0, 0.3, 1, 1, 0, 1]
+# (results/v1/attempts), although there is profit to be found.
+IDEA = [0, 0.3, 1, 1, 0, 0, 0, 0, 0.3, -3, 0, 0.3, 1, 1, 0, 0, 1]
 LESSONS = 10        # early generations with only big blocks and quiet days
 
 
