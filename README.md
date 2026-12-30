@@ -10,8 +10,8 @@
   <a href="ARCHITECTURE.md">Full write-up</a>
 </p>
 
-<p align="center"><img src="docs/website.png" width="100%" alt="The 3D website: a whale swims along the market price with predators around it, above controls for the whale, the day and the predators"></p>
-<p align="center"><sub>The 3D website replaying a recorded day. Pick how the whale trades and who hunts it.</sub></p>
+<p align="center"><a href="https://venkatbayanaboina.github.io/wake-whale-vs-predators/"><img src="docs/website.png" width="100%" alt="The 3D website: a whale swims along the market price with predators around it, above controls for the whale, the day and the predators"></a></p>
+<p align="center"><b><a href="https://venkatbayanaboina.github.io/wake-whale-vs-predators/">Open the live 3D website</a></b><br><sub>It replays recorded days. Pick how the whale trades and who hunts it, then press Play.</sub></p>
 
 ## The idea
 
@@ -82,7 +82,8 @@ figure measured in real markets by Hautsch and Huang in
 **Train it on Google Colab.** Download [`colab/train_wake.ipynb`](colab/train_wake.ipynb),
 upload it to Colab and choose **Runtime → Run all**. It contains everything it needs.
 
-**Watch the 3D website.** Needs Node.js 20.9 or newer. It replays the first version.
+**Watch the 3D website.** It is live at [venkatbayanaboina.github.io/wake-whale-vs-predators](https://venkatbayanaboina.github.io/wake-whale-vs-predators/) and replays
+the first version. To run it yourself, you need Node.js 20.9 or newer.
 
 ```bash
 cd site
