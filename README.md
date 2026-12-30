@@ -110,7 +110,7 @@ Then open http://localhost:3200.
 Stages run in the order `predator1`, `whale1`, `predator2`, `whale2`, with runs 1
 to 3 of each. The final tests are `phase2.py` and `final.py`; the notebook runs
 them on days set aside for this version. To rerun the first version itself, check out
-commit `a0fbe2b`.
+commit `7a061f9`.
 
 </details>
 
