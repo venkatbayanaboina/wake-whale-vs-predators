@@ -132,6 +132,21 @@ def training():
     draw("training", 338, "How they train", "Each side takes turns learning against the other", b)
 
 
+def algorithm():
+    steps = [("Perturb", ["12 random directions,", "each tried both ways:", "24 policies"]), ("Simulate", ["Every policy trades", "the same 24 new days:", "576 days a round"]),
+             ("Rank", ["Scores become ranks,", "so one wild day", "cannot dominate"]), ("Update", ["Move towards what", "ranked higher, with", "an Adam-style step"])]
+    b = ""
+    for i, (name, rows) in enumerate(steps):
+        x = 40 + i * 226
+        b += box(x, 118, 202, 140) + text(x + 18, 152, name, 21, INK, 700) + lines(x + 18, 184, rows, 16, step=23)
+        if i < 3:
+            b += arrow(f"M{x + 204} 188H{x + 222}")
+    b += arrow("M819 262V292H141V264") + text(480, 316, "repeat for 15 to 30 rounds", 16, SOFT, anchor="middle")
+    b += box(40, 336, 880, 62, "#dcebe5", 14) + text(62, 362, "Every 5 rounds", 17, INK, 700)
+    b += text(62, 385, "The current policy is scored on 72 fixed validation days. The best-scoring version is kept, not the last one.", 15.5, SOFT)
+    draw("algorithm", 426, "One round of learning", "Evolution strategies: improve a policy by trying small random changes to it", b)
+
+
 def checks():
     def ci(v, unit="", d=1):
         return f"{v[0]:+,.{d}f}{unit}  [{v[1]:,.{d}f}, {v[2]:,.{d}f}]"
@@ -180,6 +195,6 @@ def second():
 
 
 if __name__ == "__main__":
-    for f in (banner, how, costs, learning, training, checks, second):
+    for f in (banner, how, costs, learning, training, algorithm, checks, second):
         f()
     print(*sorted(p.name for p in HERE.glob("*.svg")))
