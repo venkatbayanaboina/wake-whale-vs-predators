@@ -1,0 +1,152 @@
+{
+ "run": 1,
+ "validation": 14.5824,
+ "weights": [
+  1.7611,
+  -0.208,
+  0.995,
+  1.6583,
+  -1.2826,
+  1.441,
+  -0.6875,
+  1.0709,
+  -1.013,
+  -4.4048,
+  -0.8893,
+  -0.5911,
+  -0.4049,
+  1.9973,
+  -0.6888,
+  -0.0814,
+  1.5773
+ ],
+ "history": [
+  {
+   "generation": 1,
+   "tried": 41.0813,
+   "validation": -106.0269
+  },
+  {
+   "generation": 2,
+   "tried": -20.8173
+  },
+  {
+   "generation": 3,
+   "tried": 30.2488
+  },
+  {
+   "generation": 4,
+   "tried": 13.8909
+  },
+  {
+   "generation": 5,
+   "tried": 78.2348,
+   "validation": -130.6715
+  },
+  {
+   "generation": 6,
+   "tried": 258.1213
+  },
+  {
+   "generation": 7,
+   "tried": 51.901
+  },
+  {
+   "generation": 8,
+   "tried": 248.195
+  },
+  {
+   "generation": 9,
+   "tried": 149.729
+  },
+  {
+   "generation": 10,
+   "tried": 131.0019,
+   "validation": -255.8763
+  },
+  {
+   "generation": 11,
+   "tried": -71.6952
+  },
+  {
+   "generation": 12,
+   "tried": -121.7981
+  },
+  {
+   "generation": 13,
+   "tried": -114.3303
+  },
+  {
+   "generation": 14,
+   "tried": -24.5736
+  },
+  {
+   "generation": 15,
+   "tried": -94.9988,
+   "validation": -28.1684
+  },
+  {
+   "generation": 16,
+   "tried": 4.0443
+  },
+  {
+   "generation": 17,
+   "tried": 12.1438
+  },
+  {
+   "generation": 18,
+   "tried": -21.9646
+  },
+  {
+   "generation": 19,
+   "tried": 7.3682
+  },
+  {
+   "generation": 20,
+   "tried": -4.4157,
+   "validation": 1.8559
+  },
+  {
+   "generation": 21,
+   "tried": 9.4283
+  },
+  {
+   "generation": 22,
+   "tried": 13.4159
+  },
+  {
+   "generation": 23,
+   "tried": -1.7993
+  },
+  {
+   "generation": 24,
+   "tried": 22.4458
+  },
+  {
+   "generation": 25,
+   "tried": 15.0672,
+   "validation": 14.5824
+  },
+  {
+   "generation": 26,
+   "tried": 24.3917
+  },
+  {
+   "generation": 27,
+   "tried": 19.9522
+  },
+  {
+   "generation": 28,
+   "tried": 20.9457
+  },
+  {
+   "generation": 29,
+   "tried": -8.3366
+  },
+  {
+   "generation": 30,
+   "tried": 13.5432,
+   "validation": 6.5636
+  }
+ ]
+}

@@ -4,14 +4,14 @@ from html import escape
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-V1 = HERE.parent / "results" / "v1"
+RESULTS = HERE.parent / "results"
 INK, SOFT, FOAM, HAIR, CARD = "#07323c", "#3d626a", "#eef6f1", "#c3d8d3", "#ffffff"
 DEEP, CORAL, RUST, BLUE, GOLD, GREY = "#052f3a", "#ff6a4d", "#b8361a", "#0074a8", "#b06a00", "#8fa9a9"
 W = 960
 
 
 def read(name):
-    return json.loads((V1 / name).read_text())
+    return json.loads((RESULTS / name).read_text())
 
 
 def text(x, y, s, size=17, fill=INK, weight=400, anchor="start"):
@@ -45,6 +45,7 @@ cross = read("final/cross.json")
 cost = {(c["whale"], c["predators"]): c["cost"][0] for c in cross["cells"]}
 marks, test = cross["marks"], read("phase2.json")
 hunted = test["sizes"][-1]["teams"][test["chosen"]]
+passes = [*test["passed"].values(), *(m["passed"] for m in marks.values())]
 
 
 def banner():
@@ -57,8 +58,8 @@ def banner():
                          "chasing it both learn by trial and error."], 18, "#dcf1ec", 25)
     b += ('<g transform="translate(668 -14) scale(4.2)"><path d="M56 34c0-9-9-14-20-14-10 0-17 5-23 9-3-1-5-4-6-8-3 5-2 10 1 13-2 2-3 5-2 8 '
           '4-1 6-4 8-6 5 6 12 9 22 9 12 0 20-4 20-11z" fill="#eef6f1"/><circle cx="46" cy="33" r="1.6" fill="#052f3a"/></g>')
-    facts = [(f"{cost['twap', 'round 2 unseen']:.1f} → {cost['whale 2', 'round 2 unseen']:.1f} bp", "even slices vs learned (v1)"),
-             ("5 of 7", "pre-set checks passed (v1)"), ("1,000 days", "run without a fault (v1)"),
+    facts = [(f"{cost['twap', 'round 2 unseen']:.1f} → {cost['whale 2', 'round 2 unseen']:.1f} bp", "even slices vs learned whale"),
+             (f"{sum(passes)} of {len(passes)}", "pre-set checks passed"), ("1,000 days", "no lost cash or bad prices"),
              ("0 packages", "needed by the simulator")]
     for i, (big, small) in enumerate(facts):
         b += box(48 + i * 220, 232, 204, 82, "#04303c", 14) + text(64 + i * 220, 268, big, 24, "#fff", 700)
@@ -93,8 +94,8 @@ def costs():
     b += f'<path d="M{left} 110V{118 + len(names) * 40 - 6}" stroke="{SOFT}" stroke-width="1.5"/>'
     y = 118 + len(names) * 40 + 24
     b += lines(40, y, ["Averages over 120 unseen days, facing learned predators the whale never met. 1 bp is 0.01% of the value traded.",
-                       "The patient rule and the learned whale are too close to separate. Neither would be this cheap in a real market."], 15.5)
-    draw("cost", y + 48, "Patience is what makes it cheap", "First version. Cost of trading 20% of a day's volume, in basis points (lower is better)", b)
+                       "Compare the gaps, not the levels: luck on these days moves every bar together by up to about 5 bp."], 15.5)
+    draw("cost", y + 48, "Patience is what makes it cheap", "Cost of trading 20% of a day's volume, in basis points (lower is better)", b)
 
 
 def learning():
@@ -113,8 +114,8 @@ def learning():
         b += f'<path d="M{"L".join(f"{x:.1f} {y:.1f}" for x, y in pts)}" fill="none" stroke="{GOLD}" stroke-width="2.5" stroke-linejoin="round" opacity=".9"/>'
         b += "".join(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4.5" fill="{GOLD}" stroke="{FOAM}" stroke-width="2"/>' for x, y in pts)
     b += text(X(1) + 14, Y(1.0) - 10, "100% is roughly the cost of even slices", 15.5, SOFT)
-    b += lines(816, Y(0.05) - 40, ["Three separate", "training runs"], 15.5, INK, 21)
-    draw("learning", 496, "Watching the whale learn", "First version. Cost on practice check days, compared with even slices", b)
+    b += lines(816, Y(0.24) - 6, ["Three separate", "training runs"], 15.5, INK, 21)
+    draw("learning", 496, "Watching the whale learn", "Cost on practice check days, compared with even slices", b)
 
 
 def training():
@@ -170,13 +171,22 @@ def checks():
     y = 140 + len(rows) * 48 + 24
     b += lines(40, y, ["Pass marks were written before the results. Blocks are 20% of a day's volume, on 120 days nobody trained on.",
                        "Profit is in lots × ticks a day, for three predators together. Negative bp means cheaper."], 15.5)
-    draw("checks", y + 44, "Seven checks, two failures", "First version. The failures are reported, not hidden", b)
+    draw("checks", y + 44, f"Seven checks, {['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven'][passes.count(False)]} failures", "The failures are reported, not hidden", b)
 
 
 def second():
+    def saving(cells):
+        got = {(c["whale"], c["predators"]): c["cost"][0] for c in cells}
+        return got["twap", "round 2 unseen"] - got["patient", "round 2 unseen"]
+
+    def gap(margins):
+        v = margins["learning_helps"]["margin"]["round 2 unseen"]
+        return f"{abs(v[0]):.1f} bp {'dearer' if v[0] > 0 else 'cheaper'}, 95% range {v[1]:+.1f} to {v[2]:+.1f}".replace("-", "\u2212")
+
+    old = read("v1/final/cross.json")
     b = box(40, 118, 426, 236) + box(494, 118, 426, 236)
     b += text(62, 154, "How far one order moves the price", 19, INK, 700)
-    b += text(516, 154, "Cost of the patient rule, 20% block", 19, INK, 700)
+    b += text(516, 154, "What patience saves over even slices", 19, INK, 700)
 
     def bars(x, items, scale, unit, d):
         out = ""
@@ -186,12 +196,15 @@ def second():
             out += f'<path d="M{x} {y + 24}h{v * scale - 4:.1f}q4 0 4 4v14q0 4 -4 4H{x}z" fill="{col}"/>'
             out += text(x + v * scale + 10, y + 41, f"{v:.{d}f} {unit}", 17, INK, 700)
         return out
+    # Measured by calibrate_waiting.py.
     b += bars(62, [("A trade of 30 lots", 0.422, GREY), ("The same 30 lots left waiting", 0.125, BLUE)], 600, "ticks", 2)
-    b += bars(516, [("Before: nobody noticed waiting orders", 1.23, GREY), ("Now: traders react to them", 5.62, BLUE)], 48, "bp", 1)
-    b += text(62, 332, "Set from published research on real markets", 15.5, SOFT) + text(516, 332, "Even slices still cost about 19.8 bp", 15.5, SOFT)
-    b += lines(40, 386, ["Question for this round: with waiting no longer free, does learning beat simple patience?",
-                         "Pass marks are already fixed. Training on the new market has not been run yet."], 16.5, INK, 25)
-    draw("second-version", 436, "Second version: waiting now has a price", "In progress. The market has been rebuilt; retraining comes next", b)
+    b += bars(516, [("First version: nobody noticed waiting orders", saving(old["cells"]), GREY),
+                    ("Second version: traders react to them", saving(cross["cells"]), BLUE)], 15, "bp", 1)
+    b += text(62, 332, "Set from published research on real markets", 15.5, SOFT) + text(516, 332, "20% block, hunted by unseen predators", 15.5, SOFT)
+    b += text(40, 388, "Did learning beat simple patience? Not in either version.", 19, INK, 700)
+    b += lines(40, 416, [f"First version: the learned whale was {gap(old['marks'])}.",
+                         f"Second version: it was {gap(marks)}."], 16.5, SOFT, 25)
+    draw("second-version", 466, "Waiting now has a price", "What changed between the two versions", b)
 
 
 if __name__ == "__main__":

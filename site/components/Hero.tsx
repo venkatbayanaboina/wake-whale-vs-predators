@@ -66,7 +66,7 @@ export default function Hero() {
       <Safe><Scene visible={visible} label={label} tip={tip} /></Safe>
     </div>
     <div ref={label} className="float" aria-hidden>Price without the whale</div>
-    <nav><b>Wake</b><a href="#result">Result</a><a href="#senses">What predators see</a><a href="#next">What&rsquo;s next</a></nav>
+    <nav><b>Wake</b><a href="#result">Result</a><a href="#senses">What predators see</a><a href="#next">How it was built</a></nav>
     <div className="title">
       <h1>Can a whale trade without being hunted?</h1>
       <p>This whale must {run ? (run.side > 0 ? "buy" : "sell") : "trade"} {run ? run.total.toLocaleString("en") : "2,680"} lots before the close, a fifth of a normal day&rsquo;s trading. Predators watch for its wake.</p>

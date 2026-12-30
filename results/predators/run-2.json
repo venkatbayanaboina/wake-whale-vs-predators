@@ -1,0 +1,152 @@
+{
+ "run": 2,
+ "validation": 22.3252,
+ "weights": [
+  0.5984,
+  -0.4651,
+  0.8858,
+  1.877,
+  -0.7536,
+  0.2029,
+  0.39,
+  -1.3282,
+  0.6139,
+  -3.3157,
+  -0.8431,
+  -0.0096,
+  -0.8528,
+  1.6562,
+  -1.3949,
+  -0.8273,
+  0.7493
+ ],
+ "history": [
+  {
+   "generation": 1,
+   "tried": -83.8062,
+   "validation": -12.9632
+  },
+  {
+   "generation": 2,
+   "tried": -58.1724
+  },
+  {
+   "generation": 3,
+   "tried": 29.6467
+  },
+  {
+   "generation": 4,
+   "tried": 29.1545
+  },
+  {
+   "generation": 5,
+   "tried": 20.5594,
+   "validation": -10.9378
+  },
+  {
+   "generation": 6,
+   "tried": 50.7826
+  },
+  {
+   "generation": 7,
+   "tried": 11.9732
+  },
+  {
+   "generation": 8,
+   "tried": 52.5163
+  },
+  {
+   "generation": 9,
+   "tried": 31.7651
+  },
+  {
+   "generation": 10,
+   "tried": 150.7368,
+   "validation": -38.9859
+  },
+  {
+   "generation": 11,
+   "tried": -67.9284
+  },
+  {
+   "generation": 12,
+   "tried": -64.2348
+  },
+  {
+   "generation": 13,
+   "tried": -61.1035
+  },
+  {
+   "generation": 14,
+   "tried": -0.1165
+  },
+  {
+   "generation": 15,
+   "tried": -28.439,
+   "validation": 9.4963
+  },
+  {
+   "generation": 16,
+   "tried": 22.9533
+  },
+  {
+   "generation": 17,
+   "tried": 12.2392
+  },
+  {
+   "generation": 18,
+   "tried": 41.8011
+  },
+  {
+   "generation": 19,
+   "tried": 18.7328
+  },
+  {
+   "generation": 20,
+   "tried": 17.3059,
+   "validation": 22.3252
+  },
+  {
+   "generation": 21,
+   "tried": 38.4912
+  },
+  {
+   "generation": 22,
+   "tried": 26.6631
+  },
+  {
+   "generation": 23,
+   "tried": 16.5542
+  },
+  {
+   "generation": 24,
+   "tried": 36.2484
+  },
+  {
+   "generation": 25,
+   "tried": 55.1217,
+   "validation": -5.4508
+  },
+  {
+   "generation": 26,
+   "tried": -9.6515
+  },
+  {
+   "generation": 27,
+   "tried": -55.6841
+  },
+  {
+   "generation": 28,
+   "tried": 11.0302
+  },
+  {
+   "generation": 29,
+   "tried": 67.7287
+  },
+  {
+   "generation": 30,
+   "tried": -3.1298,
+   "validation": -39.3523
+  }
+ ]
+}

@@ -8,8 +8,8 @@ agent learn to hide its footprint from predators it has never met?
 
 **Status:** built. Sections 1 to 12 are the original design; section 13 has the
 Phase 1 findings and section 14 what was built after it, how that differs from
-the design, and the final results. Section 15 covers the second version, which is
-still to be trained. Numbers marked *(start)* were starting
+the design, and the first version's results. Section 15 covers the second version and its
+results. Numbers marked *(start)* were starting
 guesses; `config.py` holds the current values.
 
 **Out of scope:** live trading, real broker connections, and any claim that a
@@ -548,3 +548,58 @@ on days nobody has used: 70000 onwards. The main question is `learning_helps`:
 does the learned whale now beat the unlearned patient one?
 
 First-version results are in `results/v1/`.
+
+### 15.1 Results
+
+Trained and tested on Google Colab with the notebook in `colab/`, using PyPy.
+Replaying six strategy and predator pairings from the final test, 720 days in all,
+with normal Python on a Mac gave exactly the same numbers. Same format as section
+14.3: blocks of 20% of volume, 120 unseen days, 95% intervals.
+
+| Check | Result | |
+|---|---|---|
+| Learned predators profit from TWAP | +689 a day [302, 1,089] | Passed |
+| They add at least 1 bp to TWAP's cost | 0.43 bp [0.38, 0.47] | **Failed** |
+| Randomising avoids some of that | 0.45 bp [0.40, 0.50] | Passed |
+| They earn more than scripted ones | +278 a day [-57, 617] | **Failed** |
+| First whale beats TWAP and Almgren-Chriss alone | 13.4 and 15.3 bp cheaper | Passed |
+| Final whale beats random slices, unseen predators | 20.6 bp cheaper [19.7, 21.4] | Passed |
+| Final whale beats the unlearned patient whale | 0.4 bp dearer [-0.4, 1.3] | **Failed** |
+
+The first three come from `phase2.py` (days 70000 to 70119), the rest from
+`final.py` (days 71000 to 71119).
+
+### 15.2 What it means
+
+1. **The answer to the main question is no.** Giving patience a price did not
+   open a gap for learning. The final whale rests almost its whole block, as before.
+2. **Patience saves less, but still wins.** Against unseen round 2 predators the
+   patient rule beat TWAP by 14.9 bp, down from 18.9 bp in the first version.
+3. **Predators leave resting whales alone.** Learned teams made no trades worth
+   counting against the patient or learned whale at 20%, so those columns are
+   identical to having no predators. Scripted ones still bet the wrong way, lose
+   money and lower the whale's cost by about 1.4 bp.
+4. **Predator profit is fragile.** The round 1 team earned 689 a day from TWAP on
+   one set of days and 299 [-139, 721] on another. The second cannot be told apart
+   from zero. Round 2 predators added the most to TWAP's cost, 0.78 bp.
+5. **Crashes still come from panic:** 47% of 200 days, with or without predators.
+
+### 15.3 Limits
+
+- **Cost levels depend on the days drawn.** The 5.6 bp quoted above for the patient
+  rule was on calibration days; on the test days it cost 0.85 bp. TWAP moved with it, from
+  19.8 to 15.0 bp without predators, so the gap between them hardly changed. Only
+  paired gaps should be compared across versions.
+- **Smaller blocks and altered crowds agree.** At 5% and 10% the learned whale and the
+  patient rule cannot be separated. Of four altered crowds, learning beat patience in none
+  and was worse in one, with lower price impact: 1.3 bp dearer [0.4, 2.3].
+- **"Best" and "unseen" are again the same round 2 team,** because run 3 validated best.
+- **The whale chosen by validation (run 3) was the dearest of the three on the test:**
+  1.3 bp against 0.8 and 1.1. It was not swapped afterwards.
+- **Stability was slightly worse.** In 1,000 crowd-only days, one side of the book was
+  empty for a single tick on two days (80433 and 80984). No cash or lots were lost and no
+  price was bad.
+- **Detection.** The full-day detector again scored 1.0 for everything. With 5% of the
+  day gone, `explore.py` scores the learned whale 0.96, TWAP 0.88 and the patient rule 0.63.
+
+First-version results are in `results/v1/`; these are in `results/`.

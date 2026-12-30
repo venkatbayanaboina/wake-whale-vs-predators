@@ -5,10 +5,10 @@ import Senses from "@/components/Senses";
 
 const STEPS = [
   ["Build the market", "Done", "Order book, background crowd, eight fixed trading styles and rule-based predators."],
-  ["Teach the predators", "Done", "They earn a profit from even slices, which rule-based ones could not, yet add under half a basis point to its cost."],
+  ["Teach the predators", "Done", "They profited from even slices in one test. In a second, the profit was too uneven to rule out luck. They add less than one basis point to its cost."],
   ["Teach the whale", "Done", "It found patience by itself, starting from even slices and scored on cost alone."],
   ["Let them respond to each other", "One round", "Predators trained again on the learned whale and still found nothing to earn from it."],
-  ["Make the market notice waiting orders", "Next", "Other traders should react to a large resting order. Then patience has a price, and learning has more to find."],
+  ["Make the market notice waiting orders", "Latest", "Other traders now react to a large resting order, and both sides were retrained. Patience saves less than before, and learning still does not beat it."],
 ];
 
 export default function Page() {
@@ -19,7 +19,7 @@ export default function Page() {
       <Senses />
       <section className="band next" id="next"><div className="in lead">
         <div>
-          <h2>What happened, and what comes next.</h2>
+          <h2>What happened, step by step.</h2>
           <p>Both sides learned by trial and error on simulated days: predators from their own profit, the whale from its trading cost. Neither was rewarded for hunting or for hiding.</p>
           <p>The predators&rsquo; first attempt failed. They lost so much at the start that they learned never to trade. They were restarted from the rule-based predators&rsquo; idea, before any test was run.</p>
         </div>

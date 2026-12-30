@@ -1,0 +1,526 @@
+{
+ "days": 120,
+ "first_day": 71000,
+ "cells": [
+  {
+   "crowd": "as designed",
+   "whale": "twap",
+   "cost": [
+    15.77,
+    10.63,
+    20.8
+   ],
+   "worst5": 84.0,
+   "profit": [
+    521.8,
+    -220.74,
+    1209.85
+   ],
+   "swept": 0.0,
+   "less_than_random": [
+    -6.08,
+    -6.61,
+    -5.57
+   ],
+   "less_than_patient": [
+    14.92,
+    14.76,
+    15.08
+   ]
+  },
+  {
+   "crowd": "as designed",
+   "whale": "random",
+   "cost": [
+    21.85,
+    16.73,
+    26.8
+   ],
+   "worst5": 88.55,
+   "profit": [
+    -171.46,
+    -281.16,
+    -68.14
+   ],
+   "swept": 0.0,
+   "less_than_random": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "less_than_patient": [
+    21.0,
+    20.47,
+    21.56
+   ]
+  },
+  {
+   "crowd": "as designed",
+   "whale": "patient",
+   "cost": [
+    0.85,
+    -4.44,
+    5.97
+   ],
+   "worst5": 70.17,
+   "profit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "swept": 0.0,
+   "less_than_random": [
+    -21.0,
+    -21.55,
+    -20.47
+   ],
+   "less_than_patient": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "crowd": "as designed",
+   "whale": "whale 2",
+   "cost": [
+    1.29,
+    -3.5,
+    5.81
+   ],
+   "worst5": 65.93,
+   "profit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "swept": 0.4,
+   "less_than_random": [
+    -20.56,
+    -21.44,
+    -19.69
+   ],
+   "less_than_patient": [
+    0.44,
+    -0.39,
+    1.32
+   ]
+  },
+  {
+   "crowd": "less impact",
+   "whale": "twap",
+   "cost": [
+    15.97,
+    10.88,
+    20.94
+   ],
+   "worst5": 84.29,
+   "profit": [
+    663.15,
+    -20.69,
+    1343.89
+   ],
+   "swept": 0.0,
+   "less_than_random": [
+    -1.15,
+    -1.55,
+    -0.76
+   ],
+   "less_than_patient": [
+    14.65,
+    14.54,
+    14.75
+   ]
+  },
+  {
+   "crowd": "less impact",
+   "whale": "random",
+   "cost": [
+    17.12,
+    12.03,
+    22.08
+   ],
+   "worst5": 83.53,
+   "profit": [
+    -432.05,
+    -688.17,
+    -192.2
+   ],
+   "swept": 0.0,
+   "less_than_random": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "less_than_patient": [
+    15.8,
+    15.41,
+    16.18
+   ]
+  },
+  {
+   "crowd": "less impact",
+   "whale": "patient",
+   "cost": [
+    1.32,
+    -3.83,
+    6.36
+   ],
+   "worst5": 70.38,
+   "profit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "swept": 0.0,
+   "less_than_random": [
+    -15.8,
+    -16.18,
+    -15.4
+   ],
+   "less_than_patient": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "crowd": "less impact",
+   "whale": "whale 2",
+   "cost": [
+    2.61,
+    -1.95,
+    7.03
+   ],
+   "worst5": 66.47,
+   "profit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "swept": 0.3,
+   "less_than_random": [
+    -14.51,
+    -15.41,
+    -13.58
+   ],
+   "less_than_patient": [
+    1.28,
+    0.37,
+    2.3
+   ]
+  },
+  {
+   "crowd": "more impact",
+   "whale": "twap",
+   "cost": [
+    16.08,
+    10.75,
+    21.19
+   ],
+   "worst5": 86.45,
+   "profit": [
+    152.59,
+    -452.16,
+    760.93
+   ],
+   "swept": 0.1,
+   "less_than_random": [
+    -6.73,
+    -7.77,
+    -5.68
+   ],
+   "less_than_patient": [
+    17.75,
+    16.93,
+    18.6
+   ]
+  },
+  {
+   "crowd": "more impact",
+   "whale": "random",
+   "cost": [
+    22.81,
+    17.51,
+    27.91
+   ],
+   "worst5": 91.19,
+   "profit": [
+    -74.71,
+    -144.23,
+    -19.21
+   ],
+   "swept": 0.1,
+   "less_than_random": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "less_than_patient": [
+    24.49,
+    23.31,
+    25.71
+   ]
+  },
+  {
+   "crowd": "more impact",
+   "whale": "patient",
+   "cost": [
+    -1.68,
+    -6.96,
+    3.4
+   ],
+   "worst5": 66.36,
+   "profit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "swept": 0.0,
+   "less_than_random": [
+    -24.49,
+    -25.71,
+    -23.29
+   ],
+   "less_than_patient": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "crowd": "more impact",
+   "whale": "whale 2",
+   "cost": [
+    -1.31,
+    -6.01,
+    3.31
+   ],
+   "worst5": 62.38,
+   "profit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "swept": 0.3,
+   "less_than_random": [
+    -24.12,
+    -25.39,
+    -22.77
+   ],
+   "less_than_patient": [
+    0.37,
+    -0.88,
+    1.64
+   ]
+  },
+  {
+   "crowd": "quieter",
+   "whale": "twap",
+   "cost": [
+    15.63,
+    10.41,
+    20.62
+   ],
+   "worst5": 83.78,
+   "profit": [
+    285.84,
+    -475.48,
+    1072.32
+   ],
+   "swept": 0.0,
+   "less_than_random": [
+    -6.16,
+    -6.7,
+    -5.62
+   ],
+   "less_than_patient": [
+    14.61,
+    14.44,
+    14.78
+   ]
+  },
+  {
+   "crowd": "quieter",
+   "whale": "random",
+   "cost": [
+    21.78,
+    16.57,
+    26.75
+   ],
+   "worst5": 89.31,
+   "profit": [
+    -159.94,
+    -336.6,
+    4.04
+   ],
+   "swept": 0.0,
+   "less_than_random": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "less_than_patient": [
+    20.77,
+    20.21,
+    21.32
+   ]
+  },
+  {
+   "crowd": "quieter",
+   "whale": "patient",
+   "cost": [
+    1.02,
+    -4.33,
+    6.13
+   ],
+   "worst5": 70.3,
+   "profit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "swept": 0.0,
+   "less_than_random": [
+    -20.77,
+    -21.32,
+    -20.2
+   ],
+   "less_than_patient": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "crowd": "quieter",
+   "whale": "whale 2",
+   "cost": [
+    1.29,
+    -3.55,
+    5.91
+   ],
+   "worst5": 68.45,
+   "profit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "swept": 0.5,
+   "less_than_random": [
+    -20.49,
+    -21.19,
+    -19.74
+   ],
+   "less_than_patient": [
+    0.28,
+    -0.38,
+    0.98
+   ]
+  },
+  {
+   "crowd": "busier",
+   "whale": "twap",
+   "cost": [
+    15.96,
+    10.76,
+    20.99
+   ],
+   "worst5": 84.43,
+   "profit": [
+    534.92,
+    -190.04,
+    1257.65
+   ],
+   "swept": 0.0,
+   "less_than_random": [
+    -5.96,
+    -6.46,
+    -5.46
+   ],
+   "less_than_patient": [
+    15.08,
+    14.94,
+    15.22
+   ]
+  },
+  {
+   "crowd": "busier",
+   "whale": "random",
+   "cost": [
+    21.92,
+    16.75,
+    26.91
+   ],
+   "worst5": 88.4,
+   "profit": [
+    -109.08,
+    -213.84,
+    -23.5
+   ],
+   "swept": 0.0,
+   "less_than_random": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "less_than_patient": [
+    21.04,
+    20.51,
+    21.58
+   ]
+  },
+  {
+   "crowd": "busier",
+   "whale": "patient",
+   "cost": [
+    0.88,
+    -4.33,
+    5.99
+   ],
+   "worst5": 70.18,
+   "profit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "swept": 0.0,
+   "less_than_random": [
+    -21.04,
+    -21.58,
+    -20.51
+   ],
+   "less_than_patient": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "crowd": "busier",
+   "whale": "whale 2",
+   "cost": [
+    1.53,
+    -3.13,
+    5.95
+   ],
+   "worst5": 64.44,
+   "profit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "swept": 0.3,
+   "less_than_random": [
+    -20.4,
+    -21.32,
+    -19.43
+   ],
+   "less_than_patient": [
+    0.64,
+    -0.27,
+    1.64
+   ]
+  }
+ ]
+}

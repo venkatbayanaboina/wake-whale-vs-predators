@@ -1,11 +1,11 @@
-<p align="center"><img src="docs/banner.svg" width="100%" alt="Wake. Can a whale cross the market without being hunted? First version: cost fell from 19.9 to 0.6 basis points, 5 of 7 pre-set checks passed, 1,000 simulated days without a fault, no packages needed."></p>
+<p align="center"><img src="docs/banner.svg" width="100%" alt="Wake. Can a whale cross the market without being hunted? Even slices cost 15.8 basis points and the learned whale 1.3, 4 of 7 pre-set checks passed, 1,000 simulated days with no lost cash or bad prices, no packages needed."></p>
 
 <p align="center">
   <a href="#the-idea">Idea</a> ·
   <a href="#how-it-works">How it works</a> ·
   <a href="#method">Method</a> ·
   <a href="#results">Results</a> ·
-  <a href="#second-version-in-progress">Second version</a> ·
+  <a href="#what-changed-in-the-second-version">Second version</a> ·
   <a href="#run-it">Run it</a> ·
   <a href="#limits">Limits</a> ·
   <a href="#references">References</a> ·
@@ -184,21 +184,26 @@ making several comparisons.
 
 ## Results
 
-These are from the **first version**, where other traders did not react to large
-waiting orders.
+These are from the **second version**, where other traders react to large waiting
+orders. Both sides were retrained from the start and tested on days nobody had used.
+Four of seven checks passed.
 
-<img src="docs/cost.svg" width="100%" alt="Cost in basis points when hunted: all at once 65.7, panic at the close 53.2, random slices 26.6, share of volume 20.0, even slices 19.9, Almgren-Chriss 19.9, volume curve 19.4, patient rule 1.0, learned whale 0.6.">
+<img src="docs/cost.svg" width="100%" alt="Cost in basis points when hunted: all at once 66.1, panic at the close 46.5, random slices 21.9, Almgren-Chriss 16.6, share of volume 15.8, even slices 15.8, volume curve 15.5, learned whale 1.3, patient rule 0.8.">
 
-- **The whale taught itself to be patient.** It leaves orders waiting and lets
-  others come to it. Learned predators made nothing from it.
-- **Learning did not reliably beat a simple patient rule.** The 0.4 bp gap could be luck.
-- **Predators learned to profit from even slices**, which the rule-based ones could not.
+- **The whale taught itself to be patient again.** It leaves nearly all of its orders
+  waiting, even though others now notice, and costs 14.5 bp less than even slices.
+- **Learning did not beat a simple patient rule.** It came out 0.4 bp dearer, a gap that
+  could be luck.
+- **Learned predators stayed away from the patient whales.** On a 20% block they never
+  found it worth trading against them, so they earned nothing.
+- **Their profit from even slices is not settled.** They made money in the first test. In the
+  second, on other days, the profit was too uneven to rule out luck.
 - **Crashes came from panic, not predators.** Dumping the block at the close caused
-  one on 52% of days, with or without predators.
+  one on 47% of days, with or without predators.
 
-<img src="docs/learning.svg" width="100%" alt="The whale's cost on practice check days fell from about 90% of the cost of even slices to under 10% after 25 rounds, in all three training runs.">
+<img src="docs/learning.svg" width="100%" alt="The whale's cost on practice check days fell from about 92% of the cost of even slices to about 24% after 25 rounds, in all three training runs.">
 
-<img src="docs/checks.svg" width="100%" alt="Seven checks with pass marks set in advance. Five passed. Two failed: predators adding at least 1 basis point to the whale's cost, and the learned whale beating the unlearned patient rule.">
+<img src="docs/checks.svg" width="100%" alt="Seven checks with pass marks set in advance. Four passed. Three failed: predators adding at least 1 basis point to the whale's cost, learned predators earning more than rule-based ones, and the learned whale beating the unlearned patient rule.">
 
 ### The learned whale against each alternative
 
@@ -206,46 +211,55 @@ Paired differences in cost for a 20% block, in bp. Negative means the learned wh
 
 | Compared with | Predators | Difference | 95% interval | Reading |
 |---|---|---|---|---|
-| Even slices (TWAP) † | None | −18.0 | [−18.6, −17.4] | Clearly cheaper |
-| Almgren-Chriss † | None | −18.7 | [−19.4, −18.0] | Clearly cheaper |
-| Random slices | Unseen, round 2 | −26.0 | [−27.1, −24.8] | Clearly cheaper |
-| **Patient rule** | Unseen, round 2 | **−0.4** | **[−1.4, +0.7]** | **No reliable difference** |
+| Even slices (TWAP) † | None | −13.4 | [−13.8, −12.9] | Clearly cheaper |
+| Almgren-Chriss † | None | −15.3 | [−16.3, −14.2] | Clearly cheaper |
+| Random slices | Unseen, round 2 | −20.6 | [−21.4, −19.7] | Clearly cheaper |
+| **Patient rule** | Unseen, round 2 | **+0.4** | **[−0.4, +1.3]** | **No reliable difference** |
 
 † First-round whale, as fixed in the test plan. The other rows use the final whale.
 
 **Where the gain comes from.** The patient rule is our ablation: it leaves even slices waiting
-in the book and learns nothing. It captures almost all of the saving. So the policy
-*discovered* passive trading from reward alone, but we have no reliable evidence that it
+in the book and learns nothing. It captures all of the saving. So the policy
+*discovered* passive trading from reward alone, but we have no evidence that it
 adds anything beyond it.
 
-**Does it hold in other markets?** In four altered markets the learned whale stayed 20 to 30 bp
-cheaper than random slices. It beat the patient rule in only one, and barely
-(−1.2 bp [−2.4, −0.0]).
+**Does it hold in other markets?** In four altered markets the learned whale stayed 14 to 24 bp
+cheaper than random slices. It did not beat the patient rule in any of them, and where
+prices react less to trades it was slightly worse (+1.3 bp [+0.4, +2.3]).
 
-## Second version (in progress)
+## What changed in the second version
 
 In the first version, patience was almost free because nobody noticed a large
 waiting order. Now they do. A waiting order counts as a quarter of a trade, a
 figure measured in real markets by Hautsch and Huang in
 [*The market impact of a limit order*](https://www.econstor.eu/bitstream/10419/43229/1/615090982.pdf) (2009).
 
-<img src="docs/second-version.svg" width="100%" alt="A trade of 30 lots moves the price 0.42 ticks; the same lots left waiting move it 0.12 to 0.13. The patient rule's cost rose from 1.2 to 5.6 basis points.">
+<img src="docs/second-version.svg" width="100%" alt="A trade of 30 lots moves the price 0.42 ticks; the same lots left waiting move it 0.12 to 0.13. The patient rule's saving over even slices fell from 18.9 to 14.9 basis points. Learning did not beat it in either version.">
 
-| Step | Status |
-|---|---|
-| Make traders react to waiting orders | Done |
-| Fix the pass marks and the test days | Done |
-| Package training as a Google Colab notebook | Done, tried locally, not yet on Colab |
-| Retrain both sides | Next |
-| Final test, then update the website | After training |
+The question was whether learning would pull ahead once waiting had a price. It did not.
+
+| Check, 20% block | First version | Second version |
+|---|---|---|
+| Learned predators profit from even slices | Passed | Passed |
+| They add at least 1 bp to its cost | **Failed** | **Failed** |
+| Randomising avoids some of that damage | Passed | Passed |
+| They earn more than rule-based predators | Passed | **Failed** |
+| Whale beats even slices and Almgren-Chriss | Passed | Passed |
+| Whale beats random slices when hunted | Passed | Passed |
+| Whale beats the unlearned patient rule | **Failed** | **Failed** |
+
+The two versions were tested on different days, so compare the gaps between
+strategies, not the cost levels.
 
 ## Run it
 
 **Train it on Google Colab.** Download [`colab/train_wake.ipynb`](colab/train_wake.ipynb),
-upload it to Colab and choose **Runtime → Run all**. It contains everything it needs.
+upload it to Colab and choose **Runtime → Run all**. It contains everything it needs, and
+it produced the results on this page. Replaying 720 of its test days on a Mac gave exactly
+the same numbers.
 
 **Watch the 3D website.** It is live at [venkatbayanaboina.github.io/wake-whale-vs-predators](https://venkatbayanaboina.github.io/wake-whale-vs-predators/) and replays
-the first version. To run it yourself, you need Node.js 20.9 or newer.
+the second version. To run it yourself, you need Node.js 20.9 or newer.
 
 ```bash
 cd site
@@ -260,7 +274,7 @@ Then open http://localhost:3200.
 | Command | What it does |
 |---|---|
 | `python3.12 -m unittest discover -s tests` | Runs all 28 tests in a few seconds |
-| `python3.12 report.py v1` | Prints the first version's full results |
+| `python3.12 report.py` | Prints the full results; add `v1` for the first version |
 | `python3.12 calibrate_waiting.py` | Measures how far a waiting order moves the price |
 | `python3.12 rl/train.py predator1 1` | Trains one run of one stage |
 | `python3.12 docs/make_graphics.py` | Redraws the graphics on this page |
@@ -285,7 +299,7 @@ commit `7a061f9`.
 | [`agents/`](agents) | The crowd, eight fixed whale strategies and the rule-based predators |
 | [`rl/`](rl) | The learned whale, the learned predators and the training code |
 | [`evaluation/`](evaluation) | Running days, the pattern detector and crash counting |
-| [`results/v1/`](results/v1) | Trained policies and test results from the first version |
+| [`results/`](results) | Trained policies and test results; the first version is in `v1/` |
 | [`colab/`](colab) | The training notebook and the script that builds it |
 | [`site/`](site) | The 3D website, in Next.js and Three.js |
 | [`web/`](web) | The first 2D demo; open `index.html`, no install |
@@ -293,11 +307,15 @@ commit `7a061f9`.
 
 ## Limits
 
-- **This is not a real market.** The savings here would be much smaller in one, above
-  all in the first version.
+- **This is not a real market.** The savings here would be much smaller in one. Traders
+  react to waiting orders in one simple way, with a strength taken from a single study.
 - **The whale is not hidden.** A detector spots it early in the day. The predators
   just cannot profit from it.
 - **Few training runs.** Three per stage show some spread, but not all of it.
+- **One unseen team counts twice.** The best round 2 predators were also the held-out ones,
+  so "best" and "unseen" are the same team in that round. No whale trained against it.
+- **Two brief gaps in 1,000 days.** One side of the order book was empty for a single
+  moment on two days. The first version had none.
 - **The first predator training failed** and was restarted before any test. That, and
   every change from the original design, is in [ARCHITECTURE.md](ARCHITECTURE.md),
   sections 14 and 15.

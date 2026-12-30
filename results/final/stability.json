@@ -1,0 +1,8 @@
+{
+ "days": 1000,
+ "first_day": 80000,
+ "ticks_with_an_empty_side": 2,
+ "days_where_cash_or_lots_leaked": 0,
+ "days_with_bad_prices": 0,
+ "largest_move_bp": 172.5
+}

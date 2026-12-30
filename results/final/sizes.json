@@ -1,0 +1,666 @@
+{
+ "days": 120,
+ "first_day": 71000,
+ "cells": [
+  {
+   "size": 0.05,
+   "whale": "twap",
+   "predators": "none",
+   "cost": [
+    0.98,
+    -4.17,
+    6.0
+   ],
+   "worst5": 69.66,
+   "profit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "swept": 0.0,
+   "less_than_patient": [
+    5.23,
+    5.17,
+    5.29
+   ]
+  },
+  {
+   "size": 0.05,
+   "whale": "twap",
+   "predators": "round 1 unseen",
+   "cost": [
+    0.99,
+    -4.16,
+    6.01
+   ],
+   "worst5": 69.66,
+   "profit": [
+    -11.71,
+    -55.89,
+    29.84
+   ],
+   "swept": 0.0,
+   "less_than_patient": [
+    5.24,
+    5.18,
+    5.3
+   ]
+  },
+  {
+   "size": 0.05,
+   "whale": "twap",
+   "predators": "round 2 unseen",
+   "cost": [
+    1.14,
+    -4.0,
+    6.15
+   ],
+   "worst5": 69.86,
+   "profit": [
+    -208.2,
+    -446.73,
+    11.01
+   ],
+   "swept": 0.0,
+   "less_than_patient": [
+    5.39,
+    5.32,
+    5.46
+   ]
+  },
+  {
+   "size": 0.05,
+   "whale": "random",
+   "predators": "none",
+   "cost": [
+    1.49,
+    -3.63,
+    6.46
+   ],
+   "worst5": 67.81,
+   "profit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "swept": 0.0,
+   "less_than_patient": [
+    5.74,
+    5.35,
+    6.12
+   ]
+  },
+  {
+   "size": 0.05,
+   "whale": "random",
+   "predators": "round 1 unseen",
+   "cost": [
+    1.49,
+    -3.63,
+    6.46
+   ],
+   "worst5": 67.81,
+   "profit": [
+    -6.54,
+    -19.63,
+    0.0
+   ],
+   "swept": 0.0,
+   "less_than_patient": [
+    5.74,
+    5.35,
+    6.12
+   ]
+  },
+  {
+   "size": 0.05,
+   "whale": "random",
+   "predators": "round 2 unseen",
+   "cost": [
+    1.48,
+    -3.63,
+    6.46
+   ],
+   "worst5": 67.81,
+   "profit": [
+    -14.55,
+    -51.25,
+    18.24
+   ],
+   "swept": 0.0,
+   "less_than_patient": [
+    5.73,
+    5.34,
+    6.11
+   ]
+  },
+  {
+   "size": 0.05,
+   "whale": "almgren",
+   "predators": "none",
+   "cost": [
+    2.1,
+    -2.13,
+    6.21
+   ],
+   "worst5": 57.32,
+   "profit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "swept": 0.0,
+   "less_than_patient": [
+    6.35,
+    5.17,
+    7.56
+   ]
+  },
+  {
+   "size": 0.05,
+   "whale": "almgren",
+   "predators": "round 1 unseen",
+   "cost": [
+    2.1,
+    -2.13,
+    6.21
+   ],
+   "worst5": 57.32,
+   "profit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "swept": 0.0,
+   "less_than_patient": [
+    6.35,
+    5.17,
+    7.56
+   ]
+  },
+  {
+   "size": 0.05,
+   "whale": "almgren",
+   "predators": "round 2 unseen",
+   "cost": [
+    2.13,
+    -2.09,
+    6.25
+   ],
+   "worst5": 57.4,
+   "profit": [
+    -116.39,
+    -232.29,
+    -5.46
+   ],
+   "swept": 0.0,
+   "less_than_patient": [
+    6.38,
+    5.2,
+    7.59
+   ]
+  },
+  {
+   "size": 0.05,
+   "whale": "patient",
+   "predators": "none",
+   "cost": [
+    -4.25,
+    -9.45,
+    0.81
+   ],
+   "worst5": 64.86,
+   "profit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "swept": 0.0,
+   "less_than_patient": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "size": 0.05,
+   "whale": "patient",
+   "predators": "round 1 unseen",
+   "cost": [
+    -4.25,
+    -9.45,
+    0.81
+   ],
+   "worst5": 64.86,
+   "profit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "swept": 0.0,
+   "less_than_patient": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "size": 0.05,
+   "whale": "patient",
+   "predators": "round 2 unseen",
+   "cost": [
+    -4.25,
+    -9.45,
+    0.8
+   ],
+   "worst5": 64.84,
+   "profit": [
+    1.43,
+    -14.04,
+    18.33
+   ],
+   "swept": 0.0,
+   "less_than_patient": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "size": 0.05,
+   "whale": "whale 2",
+   "predators": "none",
+   "cost": [
+    -3.99,
+    -9.21,
+    1.07
+   ],
+   "worst5": 71.82,
+   "profit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "swept": 2.8,
+   "less_than_patient": [
+    0.26,
+    -0.34,
+    0.92
+   ]
+  },
+  {
+   "size": 0.05,
+   "whale": "whale 2",
+   "predators": "round 1 unseen",
+   "cost": [
+    -3.99,
+    -9.21,
+    1.07
+   ],
+   "worst5": 71.82,
+   "profit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "swept": 2.8,
+   "less_than_patient": [
+    0.26,
+    -0.34,
+    0.92
+   ]
+  },
+  {
+   "size": 0.05,
+   "whale": "whale 2",
+   "predators": "round 2 unseen",
+   "cost": [
+    -4.0,
+    -9.21,
+    1.06
+   ],
+   "worst5": 71.82,
+   "profit": [
+    -15.85,
+    -39.72,
+    0.0
+   ],
+   "swept": 2.8,
+   "less_than_patient": [
+    0.25,
+    -0.35,
+    0.92
+   ]
+  },
+  {
+   "size": 0.1,
+   "whale": "twap",
+   "predators": "none",
+   "cost": [
+    5.57,
+    0.4,
+    10.61
+   ],
+   "worst5": 74.28,
+   "profit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "swept": 0.0,
+   "less_than_patient": [
+    8.0,
+    7.93,
+    8.07
+   ]
+  },
+  {
+   "size": 0.1,
+   "whale": "twap",
+   "predators": "round 1 unseen",
+   "cost": [
+    5.58,
+    0.42,
+    10.63
+   ],
+   "worst5": 74.28,
+   "profit": [
+    -58.07,
+    -121.14,
+    -4.4
+   ],
+   "swept": 0.0,
+   "less_than_patient": [
+    8.01,
+    7.94,
+    8.08
+   ]
+  },
+  {
+   "size": 0.1,
+   "whale": "twap",
+   "predators": "round 2 unseen",
+   "cost": [
+    5.71,
+    0.53,
+    10.75
+   ],
+   "worst5": 74.45,
+   "profit": [
+    -248.75,
+    -480.7,
+    -22.27
+   ],
+   "swept": 0.0,
+   "less_than_patient": [
+    8.13,
+    8.06,
+    8.22
+   ]
+  },
+  {
+   "size": 0.1,
+   "whale": "random",
+   "predators": "none",
+   "cost": [
+    7.47,
+    2.35,
+    12.44
+   ],
+   "worst5": 74.06,
+   "profit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "swept": 0.0,
+   "less_than_patient": [
+    9.89,
+    9.46,
+    10.32
+   ]
+  },
+  {
+   "size": 0.1,
+   "whale": "random",
+   "predators": "round 1 unseen",
+   "cost": [
+    7.46,
+    2.35,
+    12.43
+   ],
+   "worst5": 74.06,
+   "profit": [
+    -19.88,
+    -50.42,
+    0.0
+   ],
+   "swept": 0.0,
+   "less_than_patient": [
+    9.89,
+    9.46,
+    10.32
+   ]
+  },
+  {
+   "size": 0.1,
+   "whale": "random",
+   "predators": "round 2 unseen",
+   "cost": [
+    7.44,
+    2.33,
+    12.4
+   ],
+   "worst5": 74.02,
+   "profit": [
+    -122.15,
+    -240.56,
+    -18.12
+   ],
+   "swept": 0.0,
+   "less_than_patient": [
+    9.86,
+    9.43,
+    10.29
+   ]
+  },
+  {
+   "size": 0.1,
+   "whale": "almgren",
+   "predators": "none",
+   "cost": [
+    6.93,
+    2.68,
+    11.02
+   ],
+   "worst5": 61.92,
+   "profit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "swept": 0.0,
+   "less_than_patient": [
+    9.35,
+    8.17,
+    10.57
+   ]
+  },
+  {
+   "size": 0.1,
+   "whale": "almgren",
+   "predators": "round 1 unseen",
+   "cost": [
+    6.92,
+    2.68,
+    11.0
+   ],
+   "worst5": 61.92,
+   "profit": [
+    -37.68,
+    -86.2,
+    0.5
+   ],
+   "swept": 0.0,
+   "less_than_patient": [
+    9.34,
+    8.15,
+    10.57
+   ]
+  },
+  {
+   "size": 0.1,
+   "whale": "almgren",
+   "predators": "round 2 unseen",
+   "cost": [
+    6.88,
+    2.64,
+    10.96
+   ],
+   "worst5": 61.91,
+   "profit": [
+    -199.58,
+    -369.71,
+    -43.23
+   ],
+   "swept": 0.0,
+   "less_than_patient": [
+    9.3,
+    8.11,
+    10.53
+   ]
+  },
+  {
+   "size": 0.1,
+   "whale": "patient",
+   "predators": "none",
+   "cost": [
+    -2.42,
+    -7.62,
+    2.65
+   ],
+   "worst5": 66.65,
+   "profit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "swept": 0.0,
+   "less_than_patient": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "size": 0.1,
+   "whale": "patient",
+   "predators": "round 1 unseen",
+   "cost": [
+    -2.42,
+    -7.62,
+    2.65
+   ],
+   "worst5": 66.65,
+   "profit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "swept": 0.0,
+   "less_than_patient": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "size": 0.1,
+   "whale": "patient",
+   "predators": "round 2 unseen",
+   "cost": [
+    -2.42,
+    -7.62,
+    2.65
+   ],
+   "worst5": 66.65,
+   "profit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "swept": 0.0,
+   "less_than_patient": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "size": 0.1,
+   "whale": "whale 2",
+   "predators": "none",
+   "cost": [
+    -1.92,
+    -6.84,
+    2.82
+   ],
+   "worst5": 68.34,
+   "profit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "swept": 2.0,
+   "less_than_patient": [
+    0.5,
+    -0.13,
+    1.17
+   ]
+  },
+  {
+   "size": 0.1,
+   "whale": "whale 2",
+   "predators": "round 1 unseen",
+   "cost": [
+    -1.92,
+    -6.84,
+    2.82
+   ],
+   "worst5": 68.34,
+   "profit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "swept": 2.0,
+   "less_than_patient": [
+    0.5,
+    -0.13,
+    1.17
+   ]
+  },
+  {
+   "size": 0.1,
+   "whale": "whale 2",
+   "predators": "round 2 unseen",
+   "cost": [
+    -1.92,
+    -6.84,
+    2.82
+   ],
+   "worst5": 68.34,
+   "profit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "swept": 2.0,
+   "less_than_patient": [
+    0.5,
+    -0.13,
+    1.17
+   ]
+  }
+ ]
+}

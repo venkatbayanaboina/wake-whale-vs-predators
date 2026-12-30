@@ -34,7 +34,7 @@ export default function Senses() {
   const ready = box.w > 0 && lines.every(l => l.values.length);
   return <section className="band senses" id="senses"><div className="in">
     <div className="top"><h2>What gives the whale away</h2>
-      <p>Predators see only public trades and prices. Even slices give themselves away by repeating the same order size all day. The learned whale waits for others to trade with it, so when it sells, the public record looks like buying.</p></div>
+      <p>Predators see only public trades, prices and waiting orders. Even slices give themselves away by repeating the same order size all day. The learned whale waits for others to trade with it, so when it sells, the public record looks like buying.</p></div>
     <div className="plot">
       <svg ref={svg} role="img" aria-label="Predator suspicion through the day for even slices and the learned whale. Click to move the replay."
         onPointerMove={e => setAim(frame(e))} onPointerLeave={() => setAim(null)} onClick={e => seek(frame(e as unknown as React.PointerEvent))}>

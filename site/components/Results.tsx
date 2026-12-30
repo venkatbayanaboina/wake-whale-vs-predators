@@ -16,13 +16,13 @@ const longest = Math.max(...STYLES.flatMap(([k]) => (Object.keys(TEAMS) as Team[
 const glide = { type: "spring", stiffness: 120, damping: 22 } as const;
 const span = (v: Interval, digits = 1) => `${signed(v[1], digits)} to ${signed(v[2], digits)}`;
 
-const alone = marks.whale_alone.margin.twap, hides = marks.whale_hides.margin["round 2 unseen"], helps = marks.learning_helps.margin["round 2 unseen"];
+const alone = marks.whale_alone.margin.twap, earns = marks.predator_earns.margin, hides = marks.whale_hides.margin["round 2 unseen"], helps = marks.learning_helps.margin["round 2 unseen"];
 const CHECKS: [boolean, string, string][] = [
   [marks.whale_alone.passed, "The learned whale trades more cheaply than even or front-loaded slices", `${(-alone[0]).toFixed(1)} bp cheaper than even slices, with no predators`],
   [marks.whale_hides.passed, "It beats random slices against predators it never met", `${(-hides[0]).toFixed(1)} bp cheaper`],
-  [marks.predator_earns.passed, "Learned predators earn more than rule-based ones", "Hunting even slices, on days neither had seen"],
+  [marks.predator_earns.passed, "Learned predators earn more than rule-based ones", `Hunting even slices, on days neither had seen. The gap in daily profit could be luck (${span(earns, 0)})`],
   [META.hurts[1] > 1, "Learned predators add at least 1 bp to the cost of even slices", `They added ${META.hurts[0].toFixed(2)} bp`],
-  [marks.learning_helps.passed, "Learning beats plain patience", `${(-helps[0]).toFixed(1)} bp cheaper on average, which could be luck (${span(helps)})`],
+  [marks.learning_helps.passed, "Learning beats plain patience", `${Math.abs(helps[0]).toFixed(1)} bp ${helps[0] < 0 ? "cheaper" : "dearer"} on average, which could be luck (${span(helps)})`],
 ];
 
 export default function Results() {
@@ -33,7 +33,7 @@ export default function Results() {
         <h2>The whale learned to be patient.</h2>
         <p>It taught itself to rest its orders and let others come to it. That cut the cost of a block worth a fifth of the day&rsquo;s trading from {cell("twap", "round 2 unseen").cost[0].toFixed(1)} bp to {whale.toFixed(1)} bp, and predators made nothing from it.</p>
         <p>But a simple whale with the same habit and no learning does about as well, at {cell("patient", "round 2 unseen").cost[0].toFixed(1)} bp.</p>
-        <p className="note">Expect far less in a real market. Here, other traders don&rsquo;t react to a large resting order. Real ones would.</p>
+        <p className="note">Expect far less in a real market. Traders here do react to a large order left waiting, but only in one simple way taken from a published study.</p>
       </div>
       <div>
         <div className="pick"><span>Predators</span>

@@ -1,0 +1,56 @@
+{
+ "days": 300,
+ "first_day": 72000,
+ "cells": [
+  {
+   "whale": "immediate",
+   "auc": 1.0,
+   "side": 1.0
+  },
+  {
+   "whale": "panic",
+   "auc": 1.0,
+   "side": 1.0
+  },
+  {
+   "whale": "twap",
+   "auc": 1.0,
+   "side": 1.0
+  },
+  {
+   "whale": "random",
+   "auc": 1.0,
+   "side": 1.0
+  },
+  {
+   "whale": "vwap",
+   "auc": 1.0,
+   "side": 1.0
+  },
+  {
+   "whale": "almgren",
+   "auc": 1.0,
+   "side": 1.0
+  },
+  {
+   "whale": "volume",
+   "auc": 1.0,
+   "side": 1.0
+  },
+  {
+   "whale": "patient",
+   "auc": 1.0,
+   "side": 1.0
+  },
+  {
+   "whale": "whale 1",
+   "auc": 1.0,
+   "side": 1.0
+  },
+  {
+   "whale": "whale 2",
+   "auc": 1.0,
+   "side": 1.0
+  }
+ ]
+}

@@ -1,6 +1,7 @@
-"""Record real sessions for the websites: site/public/data and web/data.js.
+"""Record real sessions for the website: site/public/data and site/lib/results.json.
 
-The sites only play these back. They never invent a price, a fill or a result.
+The site only plays these back. It never invents a price, a fill or a result.
+The older 2D demo in web/ keeps its first-version recording.
 """
 import json
 import sys
@@ -16,7 +17,7 @@ from market.book import BUY, SELL
 STEP, BINS, WIDTH = 5, 6, 2
 DAYS = [int(x) for x in sys.argv[1:]] or [8000, 8001, 8002, 8003]
 SIZE = 0.20
-STYLES = ("twap", "random", "patient", "whale", "panic")
+STYLES = ("twap", "random", "patient", "whale")
 HUNTERS = ("", "+", "*")        # none, scripted, learned
 CFG = replace(Config(), mandate=SIZE)
 
@@ -77,36 +78,25 @@ def one(job):
 
 if __name__ == "__main__":
     jobs = [(d, None, "") for d in DAYS]
-    jobs += [(d, s, p) for d in DAYS for s in STYLES for p in HUNTERS
-             if s != "panic" or p != "*"]
+    jobs += [(d, s, p) for d in DAYS for s in STYLES for p in HUNTERS]
     with Pool(4) as pool:
         rows = dict(zip(jobs, pool.map(one, jobs)))
     days = [{"seed": d, "quiet": rows[d, None, ""]["mid"],
              "runs": {s + p: rows[day, s, p] for day, s, p in jobs if day == d and s}}
             for d in DAYS]
 
-    def only(styles, hunters):
-        return [{**d, "runs": {s + p: d["runs"][s + p] for s in styles for p in hunters}}
-                for d in days]
-
     here = Path(__file__).parent
-    results = here / "results" / "phase1.json"
-    data = {"ticks": CFG.ticks, "step": STEP, "binWidth": WIDTH, "size": SIZE,
-            "enter": CFG.predator_enter, "leave": CFG.predator_leave,
-            "limit": CFG.predator_limit, "days": only(("twap", "random", "panic"), ("", "+")),
-            "results": json.loads(results.read_text())}
-    out = here / "web" / "data.js"
-    out.write_text("window.DATA=" + json.dumps(data, separators=(",", ":")) + ";\n")
-    print(out, f"{out.stat().st_size / 1e3:.0f} KB")
     site = here / "site"
-    for i, day in enumerate(only(STYLES[:4], HUNTERS)):
+    for i, day in enumerate(days):
         (site / "public" / "data" / f"day-{i}.json").write_text(
             json.dumps(day, separators=(",", ":")))
+    test = json.loads((here / "results" / "phase2.json").read_text())
     (site / "lib" / "results.json").write_text(json.dumps(
-        {k: v for k, v in data.items() if k not in ("days", "results")}
-        | {"days": len(days), "final": {p: json.loads((here / "results" / "final" / f"{p}.json").read_text())
-                                        for p in ("cross", "early")},
-           "hurts": json.loads((here / "results" / "phase2.json").read_text())["sizes"][-1]
-           ["teams"]["run 1"]["added"]["twap"]}, indent=1))
+        {"ticks": CFG.ticks, "step": STEP, "binWidth": WIDTH, "size": SIZE,
+         "enter": CFG.predator_enter, "leave": CFG.predator_leave,
+         "limit": CFG.predator_limit, "days": len(days),
+         "final": {p: json.loads((here / "results" / "final" / f"{p}.json").read_text())
+                   for p in ("cross", "early")},
+         "hurts": test["sizes"][-1]["teams"][test["chosen"]]["added"]["twap"]}, indent=1))
     for d in days:
-        print(d["seed"], {k: r["cost"] for k, r in d["runs"].items()})
+        print(d["seed"], {k: (r["cost"], r["rested"]) for k, r in d["runs"].items()})
